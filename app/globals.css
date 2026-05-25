@@ -1,0 +1,218 @@
+/* app/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --astor-bg:       #050B18;
+  --astor-surface:  #0A1628;
+  --astor-panel:    #0F1E35;
+  --astor-border:   #1A3A5C;
+  --astor-blue:     #00D4FF;
+  --astor-violet:   #8B5CF6;
+  --astor-pink:     #EC4899;
+  --astor-green:    #10FFAA;
+  --astor-amber:    #F59E0B;
+  --astor-text:     #E2EAF4;
+  --astor-muted:    #6B8BAD;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--astor-bg);
+  color: var(--astor-text);
+  font-family: 'Sora', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--astor-surface); }
+::-webkit-scrollbar-thumb { background: var(--astor-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--astor-blue); }
+
+/* ── Glassmorphism Card ── */
+.glass-card {
+  background: rgba(10, 22, 40, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-hover:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ── Neon Glow Borders ── */
+.neon-border-blue   { border: 1px solid rgba(0, 212, 255, 0.4); box-shadow: 0 0 15px rgba(0, 212, 255, 0.15); }
+.neon-border-violet { border: 1px solid rgba(139, 92, 246, 0.4); box-shadow: 0 0 15px rgba(139, 92, 246, 0.15); }
+.neon-border-green  { border: 1px solid rgba(16, 255, 170, 0.4); box-shadow: 0 0 15px rgba(16, 255, 170, 0.15); }
+
+/* ── Gradient Text ── */
+.gradient-text-blue {
+  background: linear-gradient(90deg, #00D4FF, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-green {
+  background: linear-gradient(90deg, #10FFAA, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ── */
+.btn-astor {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #00D4FF, #8B5CF6);
+  color: #050B18;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: rgba(0, 212, 255, 0.08);
+  color: var(--astor-blue);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+.btn-secondary:hover {
+  background: rgba(0, 212, 255, 0.15);
+  border-color: rgba(0, 212, 255, 0.5);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--astor-muted);
+  border: 1px solid rgba(107, 139, 173, 0.2);
+}
+.btn-ghost:hover { color: var(--astor-text); border-color: rgba(107, 139, 173, 0.4); }
+
+/* ── Input Fields ── */
+.astor-input {
+  width: 100%;
+  background: rgba(5, 11, 24, 0.8);
+  border: 1px solid var(--astor-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--astor-text);
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+.astor-input:focus {
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.08);
+}
+.astor-input::placeholder { color: var(--astor-muted); }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+  70%  { box-shadow: 0 0 0 12px rgba(0, 212, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes scanline {
+  0%   { top: -4px; }
+  100% { top: 100%; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.5s ease forwards; }
+.animate-fade-in    { animation: fadeIn 0.4s ease forwards; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.animate-spin-slow  { animation: spin-slow 8s linear infinite; }
+
+/* ── Chat bubble styles ── */
+.chat-bubble-user {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15));
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 16px 16px 4px 16px;
+}
+.chat-bubble-astor {
+  background: rgba(10, 22, 40, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 16px 16px 16px 4px;
+}
+
+/* ── Score bar ── */
+.score-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--astor-border);
+  overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Star field background ── */
+.star-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 85%, rgba(255,255,255,0.15) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Typing indicator ── */
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--astor-blue);
+  animation: blink 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }

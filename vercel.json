@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "name": "astor-web3-assistant",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "regions": ["sin1"],
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic-api-key",
+    "PHAROS_RPC_URL": "@pharos-rpc-url"
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" }
+      ]
+    }
+  ]
+}
